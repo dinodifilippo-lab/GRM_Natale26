@@ -1,155 +1,180 @@
 {
- "versione": "1.5",
+ "versione": "1.6",
  "canzoni": [
   {
    "titolo": "Sono un ragazzo fortunato",
    "artista": "Jovanotti",
    "tonalita": "LA",
-   "pdf": "sono-un-ragazzo-fortunato.pdf"
+   "pdf": "sono-un-ragazzo-fortunato.pdf",
+   "id": "sono-un-ragazzo-fortunato"
   },
   {
    "titolo": "Sally",
    "artista": "Vasco Rossi",
    "tonalita": "RE",
-   "pdf": "sally.pdf"
+   "pdf": "sally.pdf",
+   "id": "sally"
   },
   {
    "titolo": "Il gatto e la volpe",
    "artista": "Edoardo Bennato",
    "tonalita": "LA",
-   "pdf": "il-gatto-e-la-volpe.pdf"
+   "pdf": "il-gatto-e-la-volpe.pdf",
+   "id": "il-gatto-e-la-volpe"
   },
   {
    "titolo": "We Are the Champions",
    "artista": "Queen",
    "tonalita": "DOm",
-   "pdf": "we-are-the-champions.pdf"
+   "pdf": "we-are-the-champions.pdf",
+   "id": "we-are-the-champions"
   },
   {
    "titolo": "Sono solo canzonette",
    "artista": "Edoardo Bennato",
    "tonalita": "SOL",
-   "pdf": "sono-solo-canzonette.pdf"
+   "pdf": "sono-solo-canzonette.pdf",
+   "id": "sono-solo-canzonette"
   },
   {
    "titolo": "Perdere l'amore",
    "artista": "Massimo Ranieri",
    "tonalita": "RE",
-   "pdf": "perdere-l-amore.pdf"
+   "pdf": "perdere-l-amore.pdf",
+   "id": "perdere-l-amore"
   },
   {
    "titolo": "Come mai",
    "artista": "883",
    "tonalita": "FA",
-   "pdf": "come-mai.pdf"
+   "pdf": "come-mai.pdf",
+   "id": "come-mai"
   },
   {
    "titolo": "Gli anni",
    "artista": "883",
    "tonalita": "SOL",
-   "pdf": "gli-anni.pdf"
+   "pdf": "gli-anni.pdf",
+   "id": "gli-anni"
   },
   {
    "titolo": "Testardo",
    "artista": "Daniele Silvestri",
    "tonalita": "LA",
-   "pdf": "testardo.pdf"
+   "pdf": "testardo.pdf",
+   "id": "testardo"
   },
   {
    "titolo": "Twist and Shout",
    "artista": "The Beatles",
    "tonalita": "RE",
-   "pdf": "twist-and-shout.pdf"
+   "pdf": "twist-and-shout.pdf",
+   "id": "twist-and-shout"
   },
   {
    "titolo": "La Bamba",
    "artista": "Ritchie Valens",
    "tonalita": "DO",
-   "pdf": "la-bamba.pdf"
+   "pdf": "la-bamba.pdf",
+   "id": "la-bamba"
   },
   {
    "titolo": "Nord sud ovest est",
    "artista": "883",
    "tonalita": "SOL",
-   "pdf": "nord-sud-ovest-est.pdf"
+   "pdf": "nord-sud-ovest-est.pdf",
+   "id": "nord-sud-ovest-est"
   },
   {
    "titolo": "Certe notti",
    "artista": "Ligabue",
    "tonalita": "RE",
-   "pdf": "certe-notti.pdf"
+   "pdf": "certe-notti.pdf",
+   "id": "certe-notti"
   },
   {
    "titolo": "Notte prima degli esami",
    "artista": "Antonello Venditti",
    "tonalita": "FA",
-   "pdf": "notte-prima-degli-esami.pdf"
+   "pdf": "notte-prima-degli-esami.pdf",
+   "id": "notte-prima-degli-esami"
   },
   {
    "titolo": "Maledetta primavera",
    "artista": "Loretta Goggi",
    "tonalita": "FA",
-   "pdf": "maledetta-primavera.pdf"
+   "pdf": "maledetta-primavera.pdf",
+   "id": "maledetta-primavera"
   },
   {
    "titolo": "Un'avventura",
    "artista": "Lucio Battisti",
    "tonalita": "LAb",
-   "pdf": "un-avventura.pdf"
+   "pdf": "un-avventura.pdf",
+   "id": "un-avventura"
   },
   {
    "titolo": "Balorda nostalgia",
    "artista": "Olly",
    "tonalita": "DO",
-   "pdf": "balorda-nostalgia.pdf"
+   "pdf": "balorda-nostalgia.pdf",
+   "id": "balorda-nostalgia"
   },
   {
    "titolo": "Dieci ragazze",
    "artista": "Lucio Battisti",
    "tonalita": "LAm",
-   "pdf": "dieci-ragazze.pdf"
+   "pdf": "dieci-ragazze.pdf",
+   "id": "dieci-ragazze"
   },
   {
    "titolo": "Vorrei la pelle nera",
    "artista": "Nino Ferrer",
    "tonalita": "LA",
-   "pdf": "vorrei-la-pelle-nera.pdf"
+   "pdf": "vorrei-la-pelle-nera.pdf",
+   "id": "vorrei-la-pelle-nera"
   },
   {
    "titolo": "50 Special",
    "artista": "Lùnapop",
    "tonalita": "SOL",
-   "pdf": "50-special.pdf"
+   "pdf": "50-special.pdf",
+   "id": "50-special"
   },
   {
    "titolo": "Il cielo è sempre più blu",
    "artista": "Rino Gaetano",
    "tonalita": "RE",
-   "pdf": "il-cielo-e-sempre-piu-blu.pdf"
+   "pdf": "il-cielo-e-sempre-piu-blu.pdf",
+   "id": "il-cielo-e-sempre-piu-blu"
   },
   {
    "titolo": "Una ragazza in due",
    "artista": "I Giganti",
    "tonalita": "RE",
-   "pdf": "una-ragazza-in-due.pdf"
+   "pdf": "una-ragazza-in-due.pdf",
+   "id": "una-ragazza-in-due"
   },
   {
    "titolo": "Santa Claus Is Coming to Town",
    "artista": "Canto natalizio",
    "tonalita": "SIb",
-   "pdf": "santa-claus-is-coming-to-town.pdf"
+   "pdf": "santa-claus-is-coming-to-town.pdf",
+   "id": "santa-claus-is-coming-to-town"
   },
   {
    "titolo": "Hotel California",
    "artista": "Eagles",
    "tonalita": "SIm",
-   "pdf": "hotel-california.pdf"
+   "pdf": "hotel-california.pdf",
+   "id": "hotel-california"
   },
   {
    "titolo": "Mi sei scoppiato dentro il cuore",
    "artista": "Mina",
    "tonalita": "LA",
-   "pdf": "mi-sei-scoppiato-dentro-il-cuore.pdf"
+   "pdf": "mi-sei-scoppiato-dentro-il-cuore.pdf",
+   "id": "mi-sei-scoppiato-dentro-il-cuore"
   }
  ]
 }

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e3b2c">
+<title>GRM - Festa di Natale 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0e3b2c;--pine2:#17543f;--berry:#b3202a;--gold:#c8a24a;--gold2:#e7cf8a;--cream:#fbf6ec;--card:#fffdf8;--ink:#1f1b16;--mute:#6b6257;--line:#eadfca}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.45 "Inter",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,var(--pine2) 0%,var(--pine) 60%,#09281e 100%);color:#fff;text-align:center;padding:30px 18px 26px}
+.hero::before{content:"";position:absolute;inset:-200px 0 0 0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 80px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 150px 20px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60px 140px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 180px 120px,#fff 50%,transparent 51%);
+ background-size:200px 160px;animation:snow 14s linear infinite}
+@keyframes snow{to{transform:translateY(160px)}}
+.hero .star{font-size:26px;color:var(--gold2);letter-spacing:10px;text-shadow:0 0 14px rgba(231,207,138,.7)}
+.hero h1{position:relative;margin:6px 0 4px;font:700 clamp(28px,7.4vw,42px)/1.08 "Playfair Display",Georgia,serif;letter-spacing:.3px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{position:relative;margin:6px 0 0;color:#d9e6df;font-size:15px}
+.garland{height:12px;background:radial-gradient(circle at 6px 6px,var(--berry) 4px,transparent 4.5px) 0 0/24px 12px,radial-gradient(circle at 18px 6px,var(--gold) 4px,transparent 4.5px) 0 0/24px 12px,linear-gradient(var(--pine),var(--pine))}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:22px}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--pine);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.top a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font:600 15px "Inter",sans-serif}
+.back{background:var(--gold);color:#2a1f05}
+.pdf{border:1px solid rgba(255,255,255,.45);color:#fff}
+.ttl{flex:1;text-align:center;line-height:1.15}
+.ttl b{display:block;font:700 18px "Playfair Display",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{font-size:12px;color:#cfe0d7}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:12px 0;box-shadow:0 1px 3px rgba(60,40,10,.08)}
+.sheet img{display:block;width:100%;height:auto}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--pine);text-decoration:none;font-weight:600;text-align:center;padding:6px 10px}
+.nav a[hidden]{visibility:hidden;display:flex}
+#err{color:var(--berry);padding:16px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← Lista</a>
+  <div class="ttl"><b id="t">…</b><span id="sub"></span></div>
+  <a class="pdf" id="pdf" href="#">PDF</a>
+</div>
+<div class="garland"></div>
+<main>
+  <div class="sheet"><img id="i1" alt=""><img id="i2" alt=""></div>
+  <div class="nav"><a id="prev" href="#">◀ Precedente</a><a id="next" href="#">Successiva ▶</a></div>
+  <div id="err" hidden></div>
+  <footer>Buone feste ✦ v1.6</footer>
+</main>
+<script>
+const id=new URLSearchParams(location.search).get('s');
+if(!id) location.replace('index.html');
+fetch('canzoni.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  const L=d.canzoni,i=L.findIndex(c=>c.id===id);
+  if(i<0){location.replace('index.html');return}
+  const c=L[i];
+  document.title=c.titolo+' · GRM - Festa di Natale 2026';
+  document.getElementById('t').textContent=(i+1)+'. '+c.titolo;
+  document.getElementById('sub').textContent=c.artista+(c.tonalita?' · '+c.tonalita:'');
+  document.getElementById('pdf').href=c.pdf;
+  const v='?v='+encodeURIComponent(d.versione);
+  for(const n of [1,2]){const im=document.getElementById('i'+n);im.src='img/'+c.id+'-'+n+'.png'+v;im.alt='Testo e accordi di '+c.titolo+', parte '+n}
+  const p=document.getElementById('prev'),nx=document.getElementById('next');
+  if(i>0) p.href='viewer.html?s='+encodeURIComponent(L[i-1].id); else p.hidden=true;
+  if(i<L.length-1) nx.href='viewer.html?s='+encodeURIComponent(L[i+1].id); else nx.hidden=true;
+  scrollTo(0,0);
+}).catch(()=>{const e=document.getElementById('err');e.hidden=false;e.textContent='Canzone non disponibile, torna alla lista.'});
+</script>
+</body>
+</html>

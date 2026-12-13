@@ -3,55 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canzoni della serata</title>
+<meta name="theme-color" content="#0e3b2c">
+<title>GRM - Festa di Natale 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0e1012);--card:light-dark(#ffffff,#171a1e);--ink:light-dark(#121417,#eef0f2);--mute:light-dark(#5c636e,#9aa1ab);--line:light-dark(#dfe2e6,#2a2f35);--acc:light-dark(#8c1d18,#e0574c);--top:#121417}
+:root{--pine:#0e3b2c;--pine2:#17543f;--berry:#b3202a;--gold:#c8a24a;--gold2:#e7cf8a;--cream:#fbf6ec;--card:#fffdf8;--ink:#1f1b16;--mute:#6b6257;--line:#eadfca}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-header{background:var(--top);color:#eef0f2;padding:18px 16px 14px}
-header h1{margin:0;font:600 26px/1.1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.2px}
-header p{margin:4px 0 0;color:#9aa1ab;font-size:14px}
-main{max-width:720px;margin:0 auto;padding:10px 10px 40px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.45 "Inter",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,var(--pine2) 0%,var(--pine) 60%,#09281e 100%);color:#fff;text-align:center;padding:30px 18px 26px}
+.hero::before{content:"";position:absolute;inset:-200px 0 0 0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 80px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 150px 20px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60px 140px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 180px 120px,#fff 50%,transparent 51%);
+ background-size:200px 160px;animation:snow 14s linear infinite}
+@keyframes snow{to{transform:translateY(160px)}}
+.hero .star{font-size:26px;color:var(--gold2);letter-spacing:10px;text-shadow:0 0 14px rgba(231,207,138,.7)}
+.hero h1{position:relative;margin:6px 0 4px;font:700 clamp(28px,7.4vw,42px)/1.08 "Playfair Display",Georgia,serif;letter-spacing:.3px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{position:relative;margin:6px 0 0;color:#d9e6df;font-size:15px}
+.garland{height:12px;background:radial-gradient(circle at 6px 6px,var(--berry) 4px,transparent 4.5px) 0 0/24px 12px,radial-gradient(circle at 18px 6px,var(--gold) 4px,transparent 4.5px) 0 0/24px 12px,linear-gradient(var(--pine),var(--pine))}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:22px}
+
+#all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 14px;min-height:52px;font:600 16px "Inter",sans-serif;border-radius:10px;border:0;background:linear-gradient(180deg,#d9b65e,var(--gold));color:#2a1f05;box-shadow:0 2px 0 #a8853a;cursor:pointer}
+#all:disabled{opacity:.65}
 ol{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;margin:6px 0}
-li a{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;color:inherit;text-decoration:none;min-height:56px}
-.n{width:26px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;box-shadow:0 1px 2px rgba(60,40,10,.06)}
+li a{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;color:inherit;text-decoration:none;min-height:60px}
+li a:active{background:#f6eedc;border-radius:12px}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;font:600 14px "Inter",sans-serif;font-variant-numeric:tabular-nums}
 .t{flex:1}
-.t b{display:block;font-weight:600}
+.t b{display:block;font-weight:600;line-height:1.25}
 .t span{color:var(--mute);font-size:14px}
-.k{font:600 13px "IBM Plex Sans",sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.k{flex:none;font:600 13px "Inter",sans-serif;color:var(--pine);background:#f3ead3;border:1px solid var(--gold);border-radius:6px;padding:3px 8px;white-space:nowrap}
 .h{display:none;width:48px;align-self:stretch;align-items:center;justify-content:center;color:var(--mute);font-size:22px;touch-action:none;cursor:grab;border-left:1px solid var(--line)}
 body.ord .h{display:flex}
 body.ord li a{pointer-events:none}
-li.drag{opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:2}
+li.drag{box-shadow:0 8px 22px rgba(0,0,0,.25);position:relative;z-index:2}
 #bar{display:none;position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px;gap:8px;flex-wrap:wrap;align-items:center}
 body.ord #bar{display:flex}
-#bar button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-#bar button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+#bar button{font:600 15px "Inter",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#bar button.p{background:var(--berry);border-color:var(--berry);color:#fff}
 #msg{font-size:14px;color:var(--mute);flex-basis:100%}
-#err{color:var(--acc);padding:16px}
+#err{color:var(--berry);padding:16px}
 textarea{width:100%;height:160px;font:13px monospace;margin-top:8px}
-#all{display:block;width:100%;margin:4px 0 10px;min-height:48px;font:600 16px "IBM Plex Sans",sans-serif;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
-#all:disabled{opacity:.6}
-footer{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
-<header><h1>Canzoni della serata</h1><p>Tocca una canzone per aprire testo e accordi</p></header>
+<header class="hero"><div class="star">✦ ✦ ✦</div><h1>GRM<br><em>Festa di Natale 2026</em></h1><p>Tocca una canzone per vedere testo e accordi</p></header><div class="garland"></div>
 <div id="bar">
   <button class="p" id="copy">Copia elenco</button>
   <button id="undo">Annulla</button>
   <div id="msg">Trascina con ☰ per riordinare. Poi «Copia elenco» e incolla in canzoni.json da Working Copy.</div>
 </div>
 <main>
-  <button id="all">Scarica tutti i testi</button>
+  <button id="all">🎁 Scarica tutti i testi</button>
   <ol id="list"></ol>
   <div id="err" hidden></div>
-  <footer>v1.5</footer>
+  <footer>Buone feste ✦ v1.6</footer>
 </main>
 <script>
+
 const ORD = new URLSearchParams(location.search).has('ordina');
 if (ORD) document.body.classList.add('ord');
 const list = document.getElementById('list');
@@ -62,7 +75,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function render(){
   list.innerHTML = data.canzoni.map((c,i)=>`
     <li data-i="${i}">
-      <a href="${esc(c.pdf)}"><span class="n">${i+1}</span>
+      <a href="viewer.html?s=${encodeURIComponent(c.id)}"><span class="n">${i+1}</span>
         <span class="t"><b>${esc(c.titolo)}</b><span>${esc(c.artista)}</span></span>
         ${c.tonalita?`<span class="k">${esc(c.tonalita)}</span>`:''}</a>
       <span class="h" aria-label="Trascina">☰</span>
@@ -123,7 +136,7 @@ function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
   e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cd,e.buffer],{type:'application/zip'})}
 document.getElementById('all').onclick=async e=>{
-  const b=e.currentTarget,lab=b.textContent;b.disabled=true;
+  const b=e.currentTarget,lab=b.innerHTML;b.disabled=true;
   try{const files=[];let i=0;
     for(const c of data.canzoni){i++;b.textContent=`Preparo ${i} di ${data.canzoni.length}…`;
       const r=await fetch(c.pdf,{cache:'no-store'});if(!r.ok)continue;
@@ -131,7 +144,7 @@ document.getElementById('all').onclick=async e=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(makeZip(files));a.download='Canzoni della serata.zip';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
   catch{alert('Download non riuscito, riprova.')}
-  finally{b.disabled=false;b.textContent=lab}};
+  finally{b.disabled=false;b.innerHTML=lab}};
 </script>
 </body>
 </html>
