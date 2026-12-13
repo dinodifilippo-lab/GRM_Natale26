@@ -5,352 +5,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canzoni della serata</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0e1012);--card:light-dark(#ffffff,#171a1e);--ink:light-dark(#121417,#eef0f2);--mute:light-dark(#5c636e,#9aa1ab);--line:light-dark(#dfe2e6,#2a2f35);--acc:light-dark(#8c1d18,#e0574c);--top:#121417}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-button,select{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;border-radius:4px;cursor:pointer}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--top);color:#eef0f2;padding:18px 16px 14px}
+header h1{margin:0;font:600 26px/1.1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.2px}
+header p{margin:4px 0 0;color:#9aa1ab;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:10px 10px 40px}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;margin:6px 0}
+li a{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;color:inherit;text-decoration:none;min-height:56px}
+.n{width:26px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+.t{flex:1}
+.t b{display:block;font-weight:600}
+.t span{color:var(--mute);font-size:14px}
+.k{font:600 13px "IBM Plex Sans",sans-serif;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.h{display:none;width:48px;align-self:stretch;align-items:center;justify-content:center;color:var(--mute);font-size:22px;touch-action:none;cursor:grab;border-left:1px solid var(--line)}
+body.ord .h{display:flex}
+body.ord li a{pointer-events:none}
+li.drag{opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:2}
+#bar{display:none;position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px;gap:8px;flex-wrap:wrap;align-items:center}
+body.ord #bar{display:flex}
+#bar button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#bar button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+#msg{font-size:14px;color:var(--mute);flex-basis:100%}
+#err{color:var(--acc);padding:16px}
+textarea{width:100%;height:160px;font:13px monospace;margin-top:8px}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:18px}
 </style>
-<script id="data" type="application/json">{"v":"1.2","songs":[{"t":"Sono un ragazzo fortunato","a":"Jovanotti","k":"La?"},{"t":"Il cielo è sempre più blu","a":"Rino Gaetano","k":"Re?"},{"t":"Africa","a":"Toto","k":"Si"},{"t":"Rosanna","a":"Toto","k":"Sol"},{"t":"Vorrei la pelle nera","a":"Nino Ferrer","k":"Sol?"},{"t":"Una ragazza in due","a":"I Giganti","k":"Do?"},{"t":"50 Special","a":"Lùnapop","k":"Sol"},{"t":"Sally","a":"Vasco Rossi","k":"Re"},{"t":"Il gatto e la volpe","a":"Edoardo Bennato","k":"La"},{"t":"Bohemian Rhapsody","a":"Queen","k":"Si♭"},{"t":"We Are the Champions","a":"Queen","k":"Do m"},{"t":"Maledetta primavera","a":"Loretta Goggi","k":"Fa♯"},{"t":"Dieci ragazze","a":"Lucio Battisti","k":"Mi m?"},{"t":"Pedro","a":"Raffaella Carrà","k":"La m"},{"t":"Un'avventura","a":"Lucio Battisti","k":"La♭"},{"t":"Il triangolo","a":"Renato Zero","k":"Re"},{"t":"Sono solo canzonette","a":"Edoardo Bennato","k":"Do?"},{"t":"Buona sera signorina","a":"Ray Gelato","k":"Mi♭?"},{"t":"I Saw Her Standing There","a":"The Beatles","k":"Mi"},{"t":"Perdere l'amore","a":"Massimo Ranieri","k":"Mi"},{"t":"Almeno tu nell'universo","a":"Mia Martini","k":"Sol♭"},{"t":"Sotto questo sole","a":"Francesco Baccini e Ladri di Biciclette","k":"Si♭?"},{"t":"Come mai","a":"883","k":"Fa?"},{"t":"Notte prima degli esami","a":"Antonello Venditti","k":"Fa"},{"t":"La mia banda suona il rock","a":"Ivano Fossati","k":""},{"t":"Bandiera gialla","a":"Gianni Pettenati","k":""},{"t":"La donna cannone","a":"Francesco De Gregori","k":"Do"},{"t":"Twist and Shout","a":"The Beatles","k":"Re"},{"t":"La Bamba","a":"Ritchie Valens","k":"Do"},{"t":"Santa Claus Is Coming to Town","a":"Classico natalizio","s":"Santa Claus Is Coming to Town","k":""},{"t":"Oh Happy Day","a":"Edwin Hawkins Singers","k":"Sol?"},{"t":"Gli anni","a":"883","k":"Sol"},{"t":"Testardo","a":"Daniele Silvestri","k":"Si♭?"},{"t":"Nord sud ovest est","a":"883","k":"Sol"}]}</script>
 </head>
 <body>
-<style>
-header{background:var(--top);color:#f3f4f6;padding:26px 18px 20px;border-bottom:4px solid #8c1d18}
-header>div{max-width:760px;margin:auto}
-h1{font:600 clamp(32px,8vw,46px)/1.05 "IBM Plex Sans Condensed",sans-serif;margin:0}
-.bar{position:sticky;top:0;background:var(--bg);padding:10px 18px;border-bottom:1px solid var(--line);z-index:2}
-.bar input{display:block;width:100%;max-width:760px;margin:auto;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#adm{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#adm button{background:#f3f4f6;color:#121417;border:0;padding:0 16px}
-#adm button.sec{background:transparent;color:#f3f4f6;border:1px solid #6b7280}
-#adm input{font:16px "IBM Plex Sans",sans-serif;padding:10px;border-radius:4px;border:1px solid #6b7280;background:#1d2126;color:#f3f4f6;flex:1;min-width:200px}
-#msg{font-size:14px;color:#c7ccd3;flex-basis:100%}
-</style>
-<header><div>
-<h1>Canzoni della serata</h1>
-<div id="adm" hidden>
-<input id="tok" type="password" placeholder="Incolla il token GitHub" autocomplete="off" hidden>
-<button id="tokok" type="button" hidden>Salva token</button>
-<button id="edit" type="button">Modifica</button>
-<button id="add" type="button" hidden>Aggiungi</button>
-<button id="save" type="button" hidden>Salva modifiche</button>
-<button id="cancel" class="sec" type="button" hidden>Annulla</button>
-<button id="out" class="sec" type="button">Esci</button>
-<span id="msg"></span>
+<header><h1>Canzoni della serata</h1><p>Tocca una canzone per aprire testo e accordi</p></header>
+<div id="bar">
+  <button class="p" id="copy">Copia elenco</button>
+  <button id="undo">Annulla</button>
+  <div id="msg">Trascina con ☰ per riordinare. Poi «Copia elenco» e incolla in canzoni.json da Working Copy.</div>
 </div>
-</div></header>
-
-<div id="home">
-<div class="bar"><input id="q" type="search" placeholder="Cerca" autocomplete="off"></div>
-<style>
-main{max-width:760px;margin:auto;padding:8px 12px 28px}
-ol{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:4px;margin:6px 0;padding:2px 6px 2px 0}
-li .n{flex:none;width:40px;text-align:right;font:600 17px "IBM Plex Sans Condensed",sans-serif;color:var(--acc)}
-li .t{flex:1;display:block;padding:11px 0;color:var(--ink);text-decoration:none;min-height:44px}
-li .t b{display:block;font-weight:600;font-size:18px;line-height:1.25}
-li .t span{display:block;color:var(--mute);font-size:14px}
-li .t i{font-style:normal;color:var(--acc);font-size:12px;font-weight:600}
-.k{flex:none;min-width:44px;text-align:center;font:600 14px "IBM Plex Sans Condensed",sans-serif;color:var(--acc);border:1px solid var(--line);border-radius:3px;padding:3px 6px;white-space:nowrap}
-li .h{flex:none;width:44px;min-height:50px;display:grid;place-items:center;font-size:22px;color:var(--mute);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-li .ib{flex:none;width:44px;background:transparent;color:var(--ink);border:1px solid var(--line);font-size:17px}
-li .ib.del{color:var(--acc)}
-li .ib:disabled{opacity:.3}
-li.ghost{opacity:.35}
-li.chosen{border-color:var(--acc);box-shadow:0 4px 14px rgb(0 0 0/.2)}
-#none{display:none;color:var(--mute);text-align:center;padding:20px}
-footer{text-align:center;color:var(--mute);font-size:12px;padding:0 18px 26px}
-</style>
 <main>
-<ol id="list"></ol>
-<p id="none">Nessun risultato</p>
+  <ol id="list"></ol>
+  <div id="err" hidden></div>
+  <footer>v1.4</footer>
 </main>
-</div>
-
-<style>
-#song,#form{max-width:760px;margin:auto;padding:14px 14px 40px}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.top button,.top a.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 14px;text-decoration:none;display:inline-grid;place-items:center;min-height:44px;border-radius:4px;font-weight:600;font-size:15px}
-#song h2{font:600 28px/1.1 "IBM Plex Sans Condensed",sans-serif;margin:4px 0 2px}
-#song .art{color:var(--mute);margin:0 0 12px}
-.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
-.ctr button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-width:44px;padding:0 10px}
-.ctr .k{font-size:16px;padding:8px 10px}
-#sheet{font:15px/1.45 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;margin:0}
-#sheet .c{color:var(--acc);font-weight:600}
-#empty{color:var(--mute)}
-#form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-#form input,#form select,#form textarea{display:block;width:100%;font:16px "IBM Plex Sans",sans-serif;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#form textarea{font:14px/1.4 "IBM Plex Mono",monospace;min-height:260px;white-space:pre;overflow-x:auto}
-#form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-#form .ok{background:var(--acc);color:#fff;border:0;padding:0 18px;margin-top:16px}
-#form .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
-</style>
-<section id="song" hidden>
-<div class="top"><button id="back" type="button">← Elenco</button><a id="lnk" class="btn" target="_blank" rel="noopener">Testo</a></div>
-<h2 id="st"></h2>
-<p class="art" id="sa"></p>
-<div class="ctr" id="ctr">
-<button id="dn" type="button" aria-label="Giù di un semitono">−</button>
-<span class="k" id="sk"></span>
-<button id="up" type="button" aria-label="Su di un semitono">+</button>
-<button id="nt" type="button">Do/C</button>
-<button id="fm" type="button" aria-label="Testo più piccolo">A−</button>
-<button id="fp" type="button" aria-label="Testo più grande">A+</button>
-</div>
-<pre id="sheet"></pre>
-<p id="empty" hidden>Testo e accordi non ancora inseriti.</p>
-</section>
-
-<section id="form" hidden>
-<div class="top"><button id="fback" type="button">← Annulla</button></div>
-<label for="f_t">Titolo</label><input id="f_t" autocomplete="off">
-<label for="f_a">Artista</label><input id="f_a" autocomplete="off">
-<div class="row">
-<div><label for="f_key">Tonalità in cui la suonate</label><select id="f_key"></select></div>
-<div><label for="f_k">Tonalità originale</label><input id="f_k" autocomplete="off"></div>
-</div>
-<label for="f_url">Link diretto al testo (facoltativo)</label><input id="f_url" type="url" autocomplete="off" placeholder="https://">
-<label for="f_txt">Testo e accordi (incolla qui)</label><textarea id="f_txt" spellcheck="false"></textarea>
-<label for="f_tk">Tonalità del testo incollato</label><select id="f_tk"></select>
-<p class="hint">Riconosciuta dal primo accordo, correggila se serve.</p>
-<button id="fok" class="ok" type="button">Applica</button>
-</section>
-
-<footer id="ver"></footer>
-
 <script>
-{
-const OWNER="dinodifilippo-lab",REPO="GRM_Natale26",PATH="index.html",BRANCH="main";
-const DATA=JSON.parse(document.getElementById("data").textContent);
-let songs=DATA.songs.map(s=>({...s})),editing=false,sort=null,dnd=false,cur=-1,formIdx=-1;
-const $=id=>document.getElementById(id);
-const list=$("list"),q=$("q"),none=$("none"),msg=$("msg");
-$("ver").textContent="v"+DATA.v;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ORD = new URLSearchParams(location.search).has('ordina');
+if (ORD) document.body.classList.add('ord');
+const list = document.getElementById('list');
+let data;
 
-/* ---------- note e tonalità ---------- */
-const IT_S=["Do","Do♯","Re","Re♯","Mi","Fa","Fa♯","Sol","Sol♯","La","La♯","Si"];
-const IT_F=["Do","Re♭","Re","Mi♭","Mi","Fa","Sol♭","Sol","La♭","La","Si♭","Si"];
-const EN_S=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-const EN_F=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
-const BASE={c:0,d:2,e:4,f:5,g:7,a:9,b:11,do:0,re:2,mi:4,fa:5,sol:7,la:9,si:11};
-const KEYS=[];for(let i=0;i<12;i++)KEYS.push({r:i,m:false});for(let i=0;i<12;i++)KEYS.push({r:i,m:true});
-const flatKey=(r,m)=>{const rel=m?(r+3)%12:r;return [5,10,3,8,1,6].includes(rel)};
-const keyName=(r,m)=>(flatKey(r,m)?IT_F:IT_S)[r]+(m?" m":"");
-function parseKey(str){
-  if(!str)return null;
-  const s=String(str).replace("?","").trim();
-  const m=s.match(/^(do|re|mi|fa|sol|la|si|[a-g])\s*([#♯b♭]?)\s*(m|min|-)?/i);
-  if(!m)return null;
-  let r=BASE[m[1].toLowerCase()];if(r===undefined)return null;
-  if(/[#♯]/.test(m[2]))r++;if(/[b♭]/.test(m[2]))r--;
-  return {r:(r+12)%12,m:!!m[3]};
-}
-const SUF=/^(m|min|maj|M|dim|aug|sus|add|no|°|ø|\+|-|\d|\(|\)|b|#|♭|♯|\^|Δ|\.)*$/;
-function parseChord(tok){
-  const parts=tok.split("/");if(parts.length>2)return null;
-  const p=x=>{const m=x.match(/^(DO|RE|MI|FA|SOL|LA|SI|Do|Re|Mi|Fa|Sol|La|Si|[A-G])([#♯b♭]?)(.*)$/);
-    if(!m)return null;
-    const it=m[1].length>1;
-    if(!it&&m[1]!==m[1].toUpperCase())return null;
-    if(!SUF.test(m[3]))return null;
-    let r=BASE[m[1].toLowerCase()];if(/[#♯]/.test(m[2]))r++;if(/[b♭]/.test(m[2]))r--;
-    return {r:(r+12)%12,suf:m[3],it}};
-  const a=p(parts[0]);if(!a)return null;
-  let b=null;if(parts.length===2){b=p(parts[1]);if(!b||b.suf)return null}
-  return {r:a.r,suf:a.suf,bass:b?b.r:null,it:a.it};
-}
-function isChordLine(line){
-  const toks=line.trim().split(/\s+/).filter(Boolean);if(!toks.length)return false;
-  const ok=toks.filter(t=>t==="|"||t==="%"||/^[(\[]?[^()\[\]]+[)\]]?$/.test(t)&&parseChord(t.replace(/^[(\[]|[)\]]$/g,""))).length;
-  return ok/toks.length>=0.75;
-}
-function guessKey(txt){
-  for(const line of String(txt||"").split("\n")){if(!isChordLine(line))continue;
-    for(const t of line.trim().split(/\s+/)){const c=parseChord(t.replace(/^[(\[]|[)\]]$/g,""));if(c)return {r:c.r,m:/^(m|min|-)(?!aj)/.test(c.suf)}}}
-  return null;
-}
-function chordOut(c,shift,flat,ital){
-  const tab=ital?(flat?IT_F:IT_S):(flat?EN_F:EN_S);
-  let s=tab[(c.r+shift+120)%12]+c.suf;
-  if(c.bass!==null)s+="/"+tab[(c.bass+shift+120)%12];
-  return s;
-}
-function transposeLine(line,shift,flat,ital){
-  let out="",i=0,carry=0;
-  const re=/\S+/g;let m;
-  while((m=re.exec(line))){
-    let gap=line.slice(i,m.index);
-    if(carry>0){const cut=Math.min(carry,Math.max(0,gap.length-1));gap=gap.slice(cut);carry-=cut}
-    out+=esc(gap);
-    const raw=m[0],pre=(raw.match(/^[(\[]/)||[""])[0],post=(raw.match(/[)\]]$/)||[""])[0];
-    const core=raw.slice(pre.length,raw.length-post.length);
-    const c=parseChord(core);
-    if(c){const n=pre+chordOut(c,shift,flat,ital)+post;out+='<span class="c">'+esc(n)+"</span>";carry+=n.length-raw.length}
-    else out+=esc(raw);
-    i=m.index+raw.length;
-  }
-  return out;
-}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
-/* ---------- elenco ---------- */
-const playKey=s=>parseKey(s.key)||parseKey(s.k);
-const badge=s=>{const pk=parseKey(s.key);return pk?keyName(pk.r,pk.m):(s.k||"")};
 function render(){
-  if(sort){sort.destroy();sort=null}
-  list.innerHTML=songs.map((s,i)=>{
-    const b=badge(s)?`<span class="k">${esc(badge(s))}</span>`:"";
-    const info=`<b>${esc(s.t)}</b><span>${esc(s.a)}${s.txt?` <i>· accordi</i>`:""}</span>`;
-    if(!editing)return `<li data-k="${esc(norm(s.t+" "+s.a))}"><span class="n">${i+1}</span><a class="t" href="#brano-${i+1}">${info}</a>${b}</li>`;
-    const mv=dnd?`<span class="h" aria-label="Trascina">≡</span>`:"";
-    const arrows=dnd?"":`<button class="ib mv" type="button" data-i="${i}" data-d="-1" aria-label="Su" ${i===0?"disabled":""}>↑</button><button class="ib mv" type="button" data-i="${i}" data-d="1" aria-label="Giù" ${i===songs.length-1?"disabled":""}>↓</button>`;
-    return `<li>${mv}<span class="n">${i+1}</span><div class="t">${info}</div>${arrows}<button class="ib ed" type="button" data-i="${i}" aria-label="Modifica">✎</button><button class="ib del" type="button" data-i="${i}" aria-label="Elimina">✕</button></li>`;
-  }).join("");
-  if(editing&&dnd&&window.Sortable){
-    sort=Sortable.create(list,{handle:".h",animation:150,ghostClass:"ghost",chosenClass:"chosen",scroll:true,bubbleScroll:true,
-      onEnd:e=>{if(e.oldIndex===e.newIndex)return;const [m]=songs.splice(e.oldIndex,1);songs.splice(e.newIndex,0,m);render()}});
+  list.innerHTML = data.canzoni.map((c,i)=>`
+    <li data-i="${i}">
+      <a href="${esc(c.pdf)}"><span class="n">${i+1}</span>
+        <span class="t"><b>${esc(c.titolo)}</b><span>${esc(c.artista)}</span></span>
+        ${c.tonalita?`<span class="k">${esc(c.tonalita)}</span>`:''}</a>
+      <span class="h" aria-label="Trascina">☰</span>
+    </li>`).join('');
+}
+function renumber(){[...list.children].forEach((li,i)=>li.querySelector('.n').textContent=i+1)}
+
+fetch('canzoni.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()})
+  .catch(()=>{const e=document.getElementById('err');e.hidden=false;e.textContent='Elenco non disponibile, ricarica la pagina.'});
+
+/* riordino a trascinamento (dito o mouse) */
+let drag=null;
+list.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('.h'); if(!h||!ORD) return;
+  const li=h.closest('li'); drag={li,y:e.clientY,off:0};
+  li.classList.add('drag'); h.setPointerCapture(e.pointerId); e.preventDefault();
+});
+list.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const li=drag.li; li.style.transform=`translateY(${e.clientY-drag.y}px)`;
+  const items=[...list.children].filter(x=>x!==li);
+  let before=null;
+  for(const x of items){const r=x.getBoundingClientRect(); if(e.clientY<r.top+r.height/2){before=x;break}}
+  const r0=li.getBoundingClientRect();
+  if(before!==li.nextElementSibling){
+    list.insertBefore(li,before);
+    const r1=li.getBoundingClientRect(); drag.y+= r1.top-r0.top; li.style.transform=`translateY(${e.clientY-drag.y}px)`;
+    renumber();
   }
-  filter();
-}
-function filter(){
-  const v=editing?"":norm(q.value.trim());let n=0;
-  for(const li of list.children){const ok=!v||(li.dataset.k||"").includes(v);li.style.display=ok?"":"none";if(ok)n++}
-  none.style.display=n?"none":"block";
-}
-q.addEventListener("input",filter);
-list.addEventListener("click",e=>{
-  if(!editing)return;
-  const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;
-  if(b.classList.contains("del")){songs.splice(i,1);render();return}
-  if(b.classList.contains("ed")){openForm(i);return}
-  if(b.classList.contains("mv")){const j=i+ +b.dataset.d;if(j<0||j>=songs.length)return;[songs[i],songs[j]]=[songs[j],songs[i]];render()}
+  if(e.clientY<60) scrollBy(0,-12); else if(e.clientY>innerHeight-60) scrollBy(0,12);
 });
+function endDrag(){ if(!drag) return; drag.li.classList.remove('drag'); drag.li.style.transform=''; drag=null }
+list.addEventListener('pointerup',endDrag); list.addEventListener('pointercancel',endDrag);
 
-/* ---------- pagina canzone ---------- */
-let extra=0,ital=ls.get("ital","1")==="1",fs=+ls.get("fs","15");
-function showSong(i){
-  const s=songs[i];if(!s){location.hash="";return}
-  cur=i;extra=0;
-  $("home").hidden=true;$("form").hidden=true;$("song").hidden=false;scrollTo(0,0);
-  $("st").textContent=s.t;$("sa").textContent=s.a;
-  const url=s.url&&/^https:\/\//.test(s.url)?s.url:"https://www.google.com/search?q="+encodeURIComponent((s.s||s.a+" "+s.t)+" testo");
-  $("lnk").href=url;$("lnk").textContent=s.url?"Testo (link)":"Cerca testo";
-  drawSheet();
+function currentJSON(){
+  const order=[...list.children].map(li=>data.canzoni[+li.dataset.i]);
+  return JSON.stringify({versione:data.versione,canzoni:order},null,1);
 }
-function drawSheet(){
-  const s=songs[cur];if(!s)return;
-  const src=parseKey(s.tk)||guessKey(s.txt),tgt=playKey(s);
-  const base=src&&tgt?(tgt.r-src.r+12)%12:0;
-  const shift=(base+extra+120)%12;
-  const kk=src?{r:(src.r+shift)%12,m:src.m}:(tgt?{r:(tgt.r+extra+120)%12,m:tgt.m}:null);
-  $("sk").textContent=kk?keyName(kk.r,kk.m):"--";
-  $("nt").textContent=ital?"Do → C":"C → Do";
-  $("sheet").style.fontSize=fs+"px";
-  const has=!!(s.txt&&s.txt.trim());
-  $("sheet").hidden=!has;$("empty").hidden=has;$("ctr").hidden=!has&&!kk;
-  if(!has)return;
-  const flat=kk?flatKey(kk.r,kk.m):false;
-  $("sheet").innerHTML=s.txt.replace(/\r/g,"").split("\n").map(l=>isChordLine(l)?transposeLine(l,shift,flat,ital):esc(l)).join("\n");
-}
-$("up").addEventListener("click",()=>{extra++;drawSheet()});
-$("dn").addEventListener("click",()=>{extra--;drawSheet()});
-$("nt").addEventListener("click",()=>{ital=!ital;ls.set("ital",ital?"1":"0");drawSheet()});
-$("fp").addEventListener("click",()=>{fs=Math.min(24,fs+1);ls.set("fs",fs);drawSheet()});
-$("fm").addEventListener("click",()=>{fs=Math.max(10,fs-1);ls.set("fs",fs);drawSheet()});
-$("back").addEventListener("click",()=>{location.hash=isAdm()?"admin":""});
-function showHome(){cur=-1;$("song").hidden=true;$("form").hidden=true;$("home").hidden=false}
-
-/* ---------- modulo ---------- */
-const opts=(withAuto)=>(withAuto?'<option value="">--</option>':"")+KEYS.map(k=>`<option value="${esc(keyName(k.r,k.m))}">${esc(keyName(k.r,k.m))}</option>`).join("");
-$("f_key").innerHTML=opts(true);$("f_tk").innerHTML=opts(true);
-const setSel=(el,str)=>{const k=parseKey(str);el.value=k?keyName(k.r,k.m):""};
-function openForm(i){
-  formIdx=i;const s=i>=0?songs[i]:{t:"",a:"",k:"",key:"",url:"",txt:"",tk:""};
-  $("f_t").value=s.t||"";$("f_a").value=s.a||"";$("f_k").value=s.k||"";$("f_url").value=s.url||"";$("f_txt").value=s.txt||"";
-  setSel($("f_key"),s.key);setSel($("f_tk"),s.tk||(s.txt?(g=>g?keyName(g.r,g.m):"")(guessKey(s.txt)):""));
-  $("home").hidden=true;$("song").hidden=true;$("form").hidden=false;scrollTo(0,0);
-}
-$("f_txt").addEventListener("input",()=>{if(!$("f_tk").value){const g=guessKey($("f_txt").value);if(g)$("f_tk").value=keyName(g.r,g.m)}});
-$("fback").addEventListener("click",()=>{$("form").hidden=true;$("home").hidden=false});
-$("fok").addEventListener("click",()=>{
-  const t=$("f_t").value.trim();if(!t){$("f_t").focus();return}
-  const s={t,a:$("f_a").value.trim(),k:$("f_k").value.trim()};
-  if($("f_key").value)s.key=$("f_key").value;
-  const u=$("f_url").value.trim();if(u)s.url=u;
-  const tx=$("f_txt").value.replace(/\r/g,"");if(tx.trim()){s.txt=tx;if($("f_tk").value)s.tk=$("f_tk").value}
-  if(formIdx>=0){const old=songs[formIdx];if(old.s)s.s=old.s;songs[formIdx]=s}else songs.push(s);
-  $("form").hidden=true;$("home").hidden=false;render();
-  msg.textContent="Modifica applicata, premi Salva modifiche per pubblicarla";
-});
-
-/* ---------- modalità gestione (#admin) ---------- */
-let lib=null;
-const loadSortable=()=>lib||(lib=new Promise(ok=>{
-  if(window.Sortable)return ok(true);
-  const s=document.createElement("script");
-  s.src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js";
-  s.onload=()=>ok(!!window.Sortable);s.onerror=()=>ok(false);
-  document.body.appendChild(s);
-}));
-const isAdm=()=>{try{return sessionStorage.getItem("adm")==="1"}catch(e){return false}};
-const getTok=()=>ls.get("ghtok","");
-function showAdmin(){
-  try{sessionStorage.setItem("adm","1")}catch(e){}
-  $("adm").hidden=false;const has=!!getTok();
-  $("tok").hidden=has;$("tokok").hidden=has;$("edit").hidden=!has||editing;
-}
-function mode(on){
-  editing=on;q.disabled=on;$("edit").hidden=on;$("add").hidden=!on;$("save").hidden=!on;$("cancel").hidden=!on;$("save").disabled=false;msg.textContent="";render();
-}
-$("tokok").addEventListener("click",()=>{const t=$("tok").value.trim();if(!t)return;ls.set("ghtok",t);$("tok").value="";showAdmin();msg.textContent="Token salvato su questo dispositivo"});
-$("edit").addEventListener("click",async()=>{$("edit").disabled=true;dnd=await loadSortable();$("edit").disabled=false;mode(true)});
-$("add").addEventListener("click",()=>openForm(-1));
-$("cancel").addEventListener("click",()=>{songs=DATA.songs.map(s=>({...s}));mode(false)});
-$("out").addEventListener("click",()=>{if(editing){songs=DATA.songs.map(s=>({...s}));mode(false)}try{sessionStorage.removeItem("adm")}catch(e){}$("adm").hidden=true;location.hash=""});
-const bump=v=>{const p=String(v).split(".");if(p.length<3)p.push("1");else p[2]=String(+p[2]+1);return p.join(".")};
-const b64dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
-const b64enc=str=>{const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=8192)s+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(s)};
-$("save").addEventListener("click",async()=>{
-  const tok=getTok();if(!tok){showAdmin();return}
-  $("save").disabled=true;msg.textContent="Salvataggio…";
-  const api=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
-  const h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+tok,"X-GitHub-Api-Version":"2022-11-28"};
-  try{
-    const r=await fetch(api+"?ref="+BRANCH,{headers:h,cache:"no-store"});
-    if(r.status===401||r.status===403){ls.set("ghtok","");throw new Error("Token non valido o senza permessi, incollalo di nuovo")}
-    if(!r.ok)throw new Error("Errore lettura ("+r.status+")");
-    const cf=await r.json();
-    const src=b64dec(cf.content);
-    const re=/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/;
-    const m=src.match(re);if(!m)throw new Error("Dati non trovati nel file");
-    const old=JSON.parse(m[0].slice(m[1].length,-m[2].length));
-    const nv=bump(old.v||DATA.v);
-    const json=JSON.stringify({v:nv,songs}).replace(/</g,"\\u003c");
-    const out=src.replace(re,(x,a,b)=>a+json+b);
-    const p=await fetch(api,{method:"PUT",headers:h,body:JSON.stringify({message:"Scaletta aggiornata v"+nv,content:b64enc(out),sha:cf.sha,branch:BRANCH})});
-    if(!p.ok)throw new Error(p.status===409?"Il file è cambiato nel frattempo, ricarica la pagina":"Errore salvataggio ("+p.status+")");
-    DATA.v=nv;DATA.songs=songs.map(s=>({...s}));$("ver").textContent="v"+nv;
-    mode(false);showAdmin();msg.textContent="Salvato (v"+nv+"), visibile a tutti tra qualche minuto";
-  }catch(err){msg.textContent=err.message||"Non salvato, riprova";$("save").disabled=false;showAdmin()}
-});
-
-/* ---------- navigazione ---------- */
-function route(){
-  const h=location.hash.slice(1);
-  if(h==="admin"){showAdmin();showHome();return}
-  if(isAdm())showAdmin();
-  const m=h.match(/^brano-(\d+)$/);
-  if(m&&!editing)showSong(+m[1]-1);else showHome();
-}
-addEventListener("hashchange",route);
-render();route();
-}
+document.getElementById('copy').onclick=async()=>{
+  const txt=currentJSON(), msg=document.getElementById('msg');
+  try{await navigator.clipboard.writeText(txt);msg.textContent='Elenco copiato. In Working Copy apri canzoni.json, seleziona tutto, incolla, poi commit e push.'}
+  catch{msg.innerHTML='Copia non riuscita: seleziona e copia il testo qui sotto.<textarea readonly></textarea>';const ta=msg.querySelector('textarea');ta.value=txt;ta.select()}
+};
+document.getElementById('undo').onclick=()=>{render();document.getElementById('msg').textContent='Ordine ripristinato.'};
 </script>
 </body>
 </html>
