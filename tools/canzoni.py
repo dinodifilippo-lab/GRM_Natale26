@@ -12,7 +12,7 @@ NOTE = {"DO":0,"DO#":1,"REb":1,"RE":2,"RE#":3,"MIb":3,"MI":4,"FA":5,"FA#":6,"SOL
         "SOL":7,"SOL#":8,"LAb":8,"LA":9,"LA#":10,"SIb":10,"SI":11,"DOb":11,"MI#":5,"FAb":4,"SI#":0}
 SHARP = ["DO","DO#","RE","RE#","MI","FA","FA#","SOL","SOL#","LA","LA#","SI"]
 FLAT  = ["DO","REb","RE","MIb","MI","FA","SOLb","SOL","LAb","LA","SIb","SI"]
-RX = re.compile(r"^(DO|RE|MI|FA|SOL|LA|SI)([#b]?)([^/\s]*)(?:/(DO|RE|MI|FA|SOL|LA|SI)([#b]?))?$")
+RX = re.compile(r"^(DO|RE|MI|FA|SOL|LA|SI)([#b]?)((?:[^/\s]|/(?=[0-9]))*)(?:/(DO|RE|MI|FA|SOL|LA|SI)([#b]?))?$")
 FLAT_KEYS = {"FA","SIb","MIb","LAb","REb","SOLb","REm","SOLm","DOm","FAm","SIbm","MIbm"}
 
 def root(r, acc): return NOTE[r+acc]
@@ -53,6 +53,9 @@ def build(sid):
     names = FLAT if target in FLAT_KEYS else SHARP
     L = []
     for l in lines:
+        t = l.split()
+        if t and not is_chord_line(l) and sum(is_chord(x) for x in t) >= len(t)/2:
+            print("ATTENZIONE riga dubbia:", l)
         if is_chord_line(l): L.append(("C", tr_line(l, st, names) if st else l))
         elif l.strip()=="" : L.append(("B",""))
         else: L.append(("T", l))
