@@ -52,11 +52,15 @@ def build(sid):
     st = (key_semi(target) - key_semi(meta["tonalita"])) % 12
     names = FLAT if target in FLAT_KEYS else SHARP
     L = []
+    mode = names
     for l in lines:
         t = l.split()
+        if is_chord_line(l):   # parti in bemolle nell'originale restano in bemolle
+            if any(RX.match(x).group(2)=="b" or (RX.match(x).group(5) or "")=="b" for x in t): mode = FLAT
+            elif any(RX.match(x).group(2)=="#" or (RX.match(x).group(5) or "")=="#" for x in t): mode = names
         if t and not is_chord_line(l) and sum(is_chord(x) for x in t) >= len(t)/2:
             print("ATTENZIONE riga dubbia:", l)
-        if is_chord_line(l): L.append(("C", tr_line(l, st, names) if st else l))
+        if is_chord_line(l): L.append(("C", tr_line(l, st, mode) if st else l))
         elif l.strip()=="" : L.append(("B",""))
         else: L.append(("T", l))
     ver = "v" + meta.get("versione","1.0")
