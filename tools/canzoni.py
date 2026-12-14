@@ -53,7 +53,15 @@ def build(sid):
     names = FLAT if target in FLAT_KEYS else SHARP
     L = []
     mode = names
+    skip = False
     for l in lines:
+        if l.startswith("@solo "):   # blocco (es. tablatura) usato solo se la tonalità finale è questa
+            skip = l.split()[1] != target
+            continue
+        if l.strip() == "@fine":
+            skip = False
+            continue
+        if skip: continue
         if l.startswith("@sorgente "):   # da qui gli accordi scritti valgono per questa tonalità di base
             st = (key_semi(target) - key_semi(l.split()[1])) % 12
             continue

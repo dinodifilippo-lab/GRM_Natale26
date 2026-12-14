@@ -1,7 +1,7 @@
 titolo: Oh Happy Day
 artista: Edwin Hawkins Singers
 tonalita: LAb
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 Intro:

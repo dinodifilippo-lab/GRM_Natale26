@@ -1,5 +1,5 @@
 {
- "versione": "1.10",
+ "versione": "1.11",
  "canzoni": [
   {
    "titolo": "Sono un ragazzo fortunato",
@@ -120,18 +120,20 @@
   {
    "titolo": "Twist and Shout",
    "artista": "The Beatles",
-   "tonalita": "RE",
+   "tonalita": "DO",
    "pdf": "twist-and-shout.pdf",
    "id": "twist-and-shout",
-   "immagini": 3
+   "immagini": 3,
+   "trasponi_a": "DO"
   },
   {
    "titolo": "Oh Happy Day",
    "artista": "Edwin Hawkins Singers",
-   "tonalita": "LAb",
+   "tonalita": "SOL",
    "pdf": "oh-happy-day.pdf",
    "id": "oh-happy-day",
-   "immagini": 2
+   "immagini": 2,
+   "trasponi_a": "SOL"
   },
   {
    "titolo": "We Are the Champions",
