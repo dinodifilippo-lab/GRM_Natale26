@@ -1,0 +1,95 @@
+"""Genera PDF e immagini di una canzone da sorgenti/<id>.txt, trasponendo alla
+tonalità indicata in canzoni.json.   Uso:  python3 tools/canzoni.py <id> [<id> ...]
+Formato sorgente: intestazione 'chiave: valore' (titolo, artista, tonalita, versione),
+una riga '---', poi testo con le righe di accordi sopra le righe di testo."""
+import json, re, sys, subprocess, os
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.pdfgen import canvas
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOTE = {"DO":0,"DO#":1,"REb":1,"RE":2,"RE#":3,"MIb":3,"MI":4,"FA":5,"FA#":6,"SOLb":6,
+        "SOL":7,"SOL#":8,"LAb":8,"LA":9,"LA#":10,"SIb":10,"SI":11,"DOb":11,"MI#":5,"FAb":4,"SI#":0}
+SHARP = ["DO","DO#","RE","RE#","MI","FA","FA#","SOL","SOL#","LA","LA#","SI"]
+FLAT  = ["DO","REb","RE","MIb","MI","FA","SOLb","SOL","LAb","LA","SIb","SI"]
+RX = re.compile(r"^(DO|RE|MI|FA|SOL|LA|SI)([#b]?)([^/\s]*)(?:/(DO|RE|MI|FA|SOL|LA|SI)([#b]?))?$")
+FLAT_KEYS = {"FA","SIb","MIb","LAb","REb","SOLb","REm","SOLm","DOm","FAm","SIbm","MIbm"}
+
+def root(r, acc): return NOTE[r+acc]
+def is_chord(tok): return bool(RX.match(tok))
+def is_chord_line(line):
+    t = line.split(); return bool(t) and all(is_chord(x) for x in t)
+
+def key_semi(k):
+    m = re.match(r"^(DO|RE|MI|FA|SOL|LA|SI)([#b]?)(m?)$", k); return NOTE[m.group(1)+m.group(2)]
+
+def tr_chord(tok, st, names):
+    m = RX.match(tok)
+    r, a, suf, br, ba = m.groups()
+    s = names[(root(r, a)+st) % 12] + suf
+    if br: s += "/" + names[(root(br, ba or "")+st) % 12]
+    return s
+
+def tr_line(line, st, names):
+    out = ""
+    for mm in re.finditer(r"\S+", line):
+        c = tr_chord(mm.group(), st, names)
+        col = max(mm.start(), len(out)+1 if out else 0)
+        out = out.ljust(col) + c
+    return out
+
+def load(sid):
+    head, body = open(f"{ROOT}/sorgenti/{sid}.txt", encoding="utf-8").read().split("\n---\n", 1)
+    meta = dict(l.split(":",1) for l in head.strip().splitlines())
+    meta = {k.strip(): v.strip() for k,v in meta.items()}
+    return meta, body.rstrip("\n").split("\n")
+
+def build(sid):
+    data = json.load(open(f"{ROOT}/canzoni.json", encoding="utf-8"))
+    song = next(c for c in data["canzoni"] if c["id"] == sid)
+    meta, lines = load(sid)
+    target = song.get("tonalita") or meta["tonalita"]
+    st = (key_semi(target) - key_semi(meta["tonalita"])) % 12
+    names = FLAT if target in FLAT_KEYS else SHARP
+    L = []
+    for l in lines:
+        if is_chord_line(l): L.append(("C", tr_line(l, st, names) if st else l))
+        elif l.strip()=="" : L.append(("B",""))
+        else: L.append(("T", l))
+    ver = "v" + meta.get("versione","1") + ".0"
+    pdf = f"{ROOT}/{song['pdf']}"
+    W, H = landscape(A4)
+    cv = canvas.Canvas(pdf, pagesize=(W,H)); cv.setTitle(f"{song['titolo']} - {song['artista']} {ver}")
+    m, gut, top, bot = 28, 22, H-28, 18
+    colw = (W-2*m-gut)/2
+    cv.setFont("Helvetica-Bold",15); cv.drawString(m, top, song["titolo"])
+    tw = cv.stringWidth(song["titolo"],"Helvetica-Bold",15)
+    cv.setFont("Helvetica",10); cv.drawString(m+tw+12, top, f"{song['artista']}  ·  tonalità {target}  ·  {ver}")
+    mid = len(L)/2
+    br = [i for i,(t,_) in enumerate(L) if t=="B"] or [len(L)]
+    s = min(br, key=lambda i: abs(i-mid))
+    cols = [L[:s], L[s+1:]]
+    y0 = top-20
+    lead = min(14, (y0-bot)/max(len(x) for x in cols))
+    maxlen = max(len(t) for _,t in L)
+    fs = min(lead*0.86, colw/(maxlen*0.6))
+    for k,col in enumerate(cols):
+        x = m+k*(colw+gut); y = y0
+        for t, txt in col:
+            if t=="C": cv.setFont("Courier-Bold",fs); cv.setFillColorRGB(0.1,0.25,0.6)
+            else: cv.setFont("Courier",fs); cv.setFillColorRGB(0,0,0)
+            cv.drawString(x,y,txt); y -= lead
+    cv.save()
+    # immagini per il telefono: le due colonne una sotto l'altra
+    tmp = f"/tmp/{sid}"
+    subprocess.run(["pdftoppm","-r","170","-png","-singlefile",pdf,tmp],check=True)
+    im = Image.open(tmp+".png").convert("RGB"); w,h = im.size; pt = w/842; midx = int(421*pt)
+    for n,(x0,x1,trim) in enumerate([(int(16*pt),midx,False),(midx,w-int(16*pt),True)],1):
+        part = im.crop((x0,0,x1,h)); bb = ImageOps.invert(part.convert("L")).getbbox()
+        if bb: part = part.crop((0, max(0,bb[1]-int(10*pt)) if trim else 0, part.size[0], min(h,bb[3]+int(12*pt))))
+        part.quantize(colors=32).save(f"{ROOT}/img/{sid}-{n}.png")
+    return target, ver, fs
+
+if __name__ == "__main__":
+    for sid in sys.argv[1:]:
+        print(sid, *build(sid))
