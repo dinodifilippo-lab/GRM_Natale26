@@ -1,5 +1,5 @@
 {
- "versione": "1.8",
+ "versione": "1.9",
  "canzoni": [
   {
    "titolo": "Sono un ragazzo fortunato",
@@ -7,54 +7,6 @@
    "tonalita": "LA",
    "pdf": "sono-un-ragazzo-fortunato.pdf",
    "id": "sono-un-ragazzo-fortunato",
-   "immagini": 2
-  },
-  {
-   "titolo": "Sally",
-   "artista": "Vasco Rossi",
-   "tonalita": "RE",
-   "pdf": "sally.pdf",
-   "id": "sally",
-   "immagini": 2
-  },
-  {
-   "titolo": "Il gatto e la volpe",
-   "artista": "Edoardo Bennato",
-   "tonalita": "LA",
-   "pdf": "il-gatto-e-la-volpe.pdf",
-   "id": "il-gatto-e-la-volpe",
-   "immagini": 2
-  },
-  {
-   "titolo": "We Are the Champions",
-   "artista": "Queen",
-   "tonalita": "DOm",
-   "pdf": "we-are-the-champions.pdf",
-   "id": "we-are-the-champions",
-   "immagini": 2
-  },
-  {
-   "titolo": "Sono solo canzonette",
-   "artista": "Edoardo Bennato",
-   "tonalita": "SOL",
-   "pdf": "sono-solo-canzonette.pdf",
-   "id": "sono-solo-canzonette",
-   "immagini": 3
-  },
-  {
-   "titolo": "Perdere l'amore",
-   "artista": "Massimo Ranieri",
-   "tonalita": "RE",
-   "pdf": "perdere-l-amore.pdf",
-   "id": "perdere-l-amore",
-   "immagini": 2
-  },
-  {
-   "titolo": "Come mai",
-   "artista": "883",
-   "tonalita": "FA",
-   "pdf": "come-mai.pdf",
-   "id": "come-mai",
    "immagini": 2
   },
   {
@@ -66,44 +18,28 @@
    "immagini": 2
   },
   {
-   "titolo": "Testardo",
-   "artista": "Daniele Silvestri",
+   "titolo": "Il gatto e la volpe",
+   "artista": "Edoardo Bennato",
    "tonalita": "LA",
-   "pdf": "testardo.pdf",
-   "id": "testardo",
+   "pdf": "il-gatto-e-la-volpe.pdf",
+   "id": "il-gatto-e-la-volpe",
    "immagini": 2
   },
   {
-   "titolo": "Twist and Shout",
-   "artista": "The Beatles",
-   "tonalita": "RE",
-   "pdf": "twist-and-shout.pdf",
-   "id": "twist-and-shout",
+   "titolo": "Sono solo canzonette",
+   "artista": "Edoardo Bennato",
+   "tonalita": "SOL",
+   "pdf": "sono-solo-canzonette.pdf",
+   "id": "sono-solo-canzonette",
    "immagini": 3
   },
   {
-   "titolo": "La Bamba",
-   "artista": "Ritchie Valens",
-   "tonalita": "DO",
-   "pdf": "la-bamba.pdf",
-   "id": "la-bamba",
+   "titolo": "Una ragazza in due",
+   "artista": "I Giganti",
+   "tonalita": "RE",
+   "pdf": "una-ragazza-in-due.pdf",
+   "id": "una-ragazza-in-due",
    "immagini": 2
-  },
-  {
-   "titolo": "Certe notti",
-   "artista": "Ligabue",
-   "tonalita": "RE",
-   "pdf": "certe-notti.pdf",
-   "id": "certe-notti",
-   "immagini": 3
-  },
-  {
-   "titolo": "Notte prima degli esami",
-   "artista": "Antonello Venditti",
-   "tonalita": "FA",
-   "pdf": "notte-prima-degli-esami.pdf",
-   "id": "notte-prima-degli-esami",
-   "immagini": 3
   },
   {
    "titolo": "Maledetta primavera",
@@ -111,6 +47,14 @@
    "tonalita": "FA",
    "pdf": "maledetta-primavera.pdf",
    "id": "maledetta-primavera",
+   "immagini": 2
+  },
+  {
+   "titolo": "Come mai",
+   "artista": "883",
+   "tonalita": "FA",
+   "pdf": "come-mai.pdf",
+   "id": "come-mai",
    "immagini": 2
   },
   {
@@ -122,11 +66,91 @@
    "immagini": 3
   },
   {
+   "titolo": "Perdere l'amore",
+   "artista": "Massimo Ranieri",
+   "tonalita": "RE",
+   "pdf": "perdere-l-amore.pdf",
+   "id": "perdere-l-amore",
+   "immagini": 2
+  },
+  {
    "titolo": "Balorda nostalgia",
    "artista": "Olly",
    "tonalita": "DO",
    "pdf": "balorda-nostalgia.pdf",
    "id": "balorda-nostalgia",
+   "immagini": 2
+  },
+  {
+   "titolo": "Hotel California",
+   "artista": "Eagles",
+   "tonalita": "SIm",
+   "pdf": "hotel-california.pdf",
+   "id": "hotel-california",
+   "immagini": 3
+  },
+  {
+   "titolo": "Notte prima degli esami",
+   "artista": "Antonello Venditti",
+   "tonalita": "FA",
+   "pdf": "notte-prima-degli-esami.pdf",
+   "id": "notte-prima-degli-esami",
+   "immagini": 3
+  },
+  {
+   "titolo": "Certe notti",
+   "artista": "Ligabue",
+   "tonalita": "RE",
+   "pdf": "certe-notti.pdf",
+   "id": "certe-notti",
+   "immagini": 3
+  },
+  {
+   "titolo": "La Bamba",
+   "artista": "Ritchie Valens",
+   "tonalita": "DO",
+   "pdf": "la-bamba.pdf",
+   "id": "la-bamba",
+   "immagini": 2
+  },
+  {
+   "titolo": "Twist and Shout",
+   "artista": "The Beatles",
+   "tonalita": "RE",
+   "pdf": "twist-and-shout.pdf",
+   "id": "twist-and-shout",
+   "immagini": 3
+  },
+  {
+   "titolo": "Oh Happy Day",
+   "artista": "Edwin Hawkins Singers",
+   "tonalita": "LAb",
+   "pdf": "oh-happy-day.pdf",
+   "id": "oh-happy-day",
+   "immagini": 2
+  },
+  {
+   "titolo": "We Are the Champions",
+   "artista": "Queen",
+   "tonalita": "DOm",
+   "pdf": "we-are-the-champions.pdf",
+   "id": "we-are-the-champions",
+   "immagini": 2
+  },
+  {
+   "titolo": "Sally",
+   "artista": "Vasco Rossi",
+   "tonalita": "RE",
+   "pdf": "sally.pdf",
+   "id": "sally",
+   "immagini": 2
+  },
+  {
+   "titolo": "Testardo",
+   "artista": "Daniele Silvestri",
+   "tonalita": "LA",
+   "pdf": "testardo.pdf",
+   "id": "testardo",
    "immagini": 2
   },
   {
@@ -142,30 +166,6 @@
    "tonalita": "SOL",
    "pdf": "50-special.pdf",
    "id": "50-special"
-  },
-  {
-   "titolo": "Una ragazza in due",
-   "artista": "I Giganti",
-   "tonalita": "RE",
-   "pdf": "una-ragazza-in-due.pdf",
-   "id": "una-ragazza-in-due",
-   "immagini": 2
-  },
-  {
-   "titolo": "Oh Happy Day",
-   "artista": "Edwin Hawkins Singers",
-   "tonalita": "LAb",
-   "pdf": "oh-happy-day.pdf",
-   "id": "oh-happy-day",
-   "immagini": 2
-  },
-  {
-   "titolo": "Hotel California",
-   "artista": "Eagles",
-   "tonalita": "SIm",
-   "pdf": "hotel-california.pdf",
-   "id": "hotel-california",
-   "immagini": 3
   }
  ]
 }
