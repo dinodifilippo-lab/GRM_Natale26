@@ -1,0 +1,87 @@
+titolo: La Bamba
+artista: Ritchie Valens
+tonalita: DO
+versione: 1.1
+fonte: Accordi e Spartiti (trascrizione da screenshot)
+---
+Intro:
+DO  FA  SOL  FA  DO  FA  SOL
+
+  DO  FA    SOL
+e|------------------------------|
+B|------------------------------|
+G|----0---2---0-----------------|
+D|--2---3-------------0-3-3-2-0-|ripete
+A|3----------------2------------|
+E|---------------3--------------|
+
+               DO    FA  SOL
+Para bailar la Bamba
+        FA     DO       FA  SOL
+Para bailar la Bamba se necesita
+    FA      DO    FA  SOL
+una poca de gracia
+    FA      DO         FA     SOL
+una poca de gracia pa' mi pa' ti
+   FA       DO    FA  SOL
+y arriba y arriba
+      FA       DO        FA   SOL
+ah y arriba y arriba por ti sere,
+    FA   DO      FA   SOL
+por ti seré, por ti seré
+              DO   FA  SOL
+Yo no soy marinero
+      FA      DO       FA  SOL
+yo no soy marinero soy capitan
+    FA  DO      FA  SOL
+soy capitan soy capitan
+
+DO FA  SOL
+Bamba, Bamba
+DO FA  SOL
+Bamba, Bamba
+DO FA  SOL
+Bamba, Bamba
+DO   FA  SOL
+Bamba
+
+               DO    FA  SOL
+Para bailar la Bamba
+        FA     DO       FA  SOL
+Para bailar la Bamba se necesita
+    FA      DO    FA  SOL
+una poca de gracia
+    FA      DO         FA     SOL
+una poca de gracia pa' mi pa' ti
+   FA       DO    FA  SOL
+y arriba y arriba
+
+DO  FA  SOL  FA  DO  FA  SOL  FA
+
+DO  FA  SOL  FA  DO  FA  SOL  FA
+
+DO  FA  SOL  FA  DO  FA  SOL  FA
+
+DO  FA  SOL  FA  DO  FA  SOL  FA  DO
+
+               DO    FA  SOL
+Para bailar la Bamba
+        FA     DO       FA  SOL
+Para bailar la Bamba se necesita
+    FA      DO    FA  SOL
+una poca de gracia
+    FA      DO         FA     SOL
+una poca de gracia pa' mi pa' ti
+   FA       DO    FA  SOL
+y arriba y arriba
+      FA       DO        FA   SOL
+ah y arriba y arriba por ti sere,
+    FA   DO      FA   SOL
+por ti seré, por ti seré
+
+DO FA  SOL   FA
+Bamba, Bamba
+DO FA  SOL   FA
+Bamba, Bamba
+DO FA  SOL   FA  DO
+Bamba, Bamba...  Hey!
