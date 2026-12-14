@@ -48,7 +48,7 @@ def build(sid):
     data = json.load(open(f"{ROOT}/canzoni.json", encoding="utf-8"))
     song = next(c for c in data["canzoni"] if c["id"] == sid)
     meta, lines = load(sid)
-    target = song.get("tonalita") or meta["tonalita"]
+    target = song.get("trasponi_a") or meta["tonalita"]   # di base: tonalità originale del sito
     st = (key_semi(target) - key_semi(meta["tonalita"])) % 12
     names = FLAT if target in FLAT_KEYS else SHARP
     L = []
