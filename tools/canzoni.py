@@ -62,40 +62,59 @@ def build(sid):
     ver = "v" + meta.get("versione","1.0")
     pdf = f"{ROOT}/{song['pdf']}"
     W, H = landscape(A4)
-    cv = canvas.Canvas(pdf, pagesize=(W,H)); cv.setTitle(f"{song['titolo']} - {song['artista']} {ver}")
     m, gut, top, bot = 28, 22, H-28, 18
-    colw = (W-2*m-gut)/2
+    y0 = top-20
+    maxlen = max(len(t) for _,t in L)
+    ok = lambda i: L[i][0] in ("C","B") and L[i-1][0] != "C"   # mai fra accordi e testo
+    def trim(c):
+        c = list(c)
+        while c and c[0][0]=="B": c.pop(0)
+        while c and c[-1][0]=="B": c.pop()
+        return c
+    def split(n):
+        import itertools
+        cuts = [j for j in range(1, len(L)) if ok(j)]
+        best = None
+        for cc in itertools.combinations(cuts, n-1):
+            b = [0, *cc, len(L)]
+            cols = [trim(L[b[k]:b[k+1]]) for k in range(n)]
+            score = (max(len(c) for c in cols), -sum(L[j][0]=="B" for j in cc))
+            if best is None or score < best[0]: best = (score, cols)
+        return best[1]
+    best = None
+    for n in (2, 3):
+        cols = split(n)
+        colw = (W-2*m-gut*(n-1))/n
+        lead = min(14, (y0-bot)/max(len(c) for c in cols))
+        fs = min(lead*0.86, colw/(maxlen*0.6))
+        if best is None or fs > best[0] + 0.3: best = (fs, n, cols, colw, lead)
+    fs, n, cols, colw, lead = best
+    pdf = f"{ROOT}/{song['pdf']}"
+    cv = canvas.Canvas(pdf, pagesize=(W,H)); cv.setTitle(f"{song['titolo']} - {song['artista']} {ver}")
     cv.setFont("Helvetica-Bold",15); cv.drawString(m, top, song["titolo"])
     tw = cv.stringWidth(song["titolo"],"Helvetica-Bold",15)
     cv.setFont("Helvetica",10); cv.drawString(m+tw+12, top, f"{song['artista']}  ·  tonalità {target}  ·  {ver}")
-    mid = len(L)/2
-    # taglio fra le colonne: prima di una riga di accordi (o su una riga vuota), mai fra accordi e testo
-    cand = [i for i in range(1,len(L)) if L[i][0] in ("C","B") and L[i-1][0] != "C"] or [len(L)]
-    # colonne il più possibile bilanciate (carattere più grande); a parità, taglio su riga vuota
-    s = min(cand, key=lambda i: (max(i, len(L)-i) // 3, 0 if L[i][0]=="B" else 1, abs(i-mid)))
-    a, b = L[:s], L[s:]
-    while a and a[-1][0]=="B": a.pop()
-    while b and b[0][0]=="B": b.pop(0)
-    cols = [a, b]
-    y0 = top-20
-    lead = min(14, (y0-bot)/max(len(x) for x in cols))
-    maxlen = max(len(t) for _,t in L)
-    fs = min(lead*0.86, colw/(maxlen*0.6))
+    xs = []
     for k,col in enumerate(cols):
-        x = m+k*(colw+gut); y = y0
+        x = m+k*(colw+gut); y = y0; xs.append(x)
         for t, txt in col:
             if t=="C": cv.setFont("Courier-Bold",fs); cv.setFillColorRGB(0.1,0.25,0.6)
             else: cv.setFont("Courier",fs); cv.setFillColorRGB(0,0,0)
             cv.drawString(x,y,txt); y -= lead
     cv.save()
-    # immagini per il telefono: le due colonne una sotto l'altra
+    # immagini per il telefono: una per colonna, da mostrare una sotto l'altra
     tmp = f"/tmp/{sid}"
     subprocess.run(["pdftoppm","-r","170","-png","-singlefile",pdf,tmp],check=True)
-    im = Image.open(tmp+".png").convert("RGB"); w,h = im.size; pt = w/842; midx = int(421*pt)
-    for n,(x0,x1,trim) in enumerate([(int(16*pt),midx,False),(midx,w-int(16*pt),True)],1):
+    im = Image.open(tmp+".png").convert("RGB"); w,h = im.size; pt = w/842
+    for f in os.listdir(f"{ROOT}/img"):
+        if f.startswith(sid+"-"): os.remove(f"{ROOT}/img/{f}")
+    for k,x in enumerate(xs):
+        x0 = int((x-12)*pt); x1 = int(min(W-16, x+colw+10)*pt)
         part = im.crop((x0,0,x1,h)); bb = ImageOps.invert(part.convert("L")).getbbox()
-        if bb: part = part.crop((0, max(0,bb[1]-int(10*pt)) if trim else 0, part.size[0], min(h,bb[3]+int(12*pt))))
-        part.quantize(colors=32).save(f"{ROOT}/img/{sid}-{n}.png")
+        if bb: part = part.crop((0, max(0,bb[1]-int(10*pt)) if k else 0, part.size[0], min(h,bb[3]+int(12*pt))))
+        part.quantize(colors=32).save(f"{ROOT}/img/{sid}-{k+1}.png")
+    song["immagini"] = len(xs)
+    json.dump(data, open(f"{ROOT}/canzoni.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
     return target, ver, fs
 
 if __name__ == "__main__":

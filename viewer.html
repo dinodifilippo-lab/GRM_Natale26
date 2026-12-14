@@ -49,10 +49,10 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:22px}
 </div>
 <div class="garland"></div>
 <main>
-  <div class="sheet"><img id="i1" alt=""><img id="i2" alt=""></div>
+  <div class="sheet" id="sheet"></div>
   <div class="nav"><a id="prev" href="#">◀ Precedente</a><a id="next" href="#">Successiva ▶</a></div>
   <div id="err" hidden></div>
-  <footer>Buone feste ✦ v1.7</footer>
+  <footer>Buone feste ✦ v1.8</footer>
 </main>
 <script>
 const id=new URLSearchParams(location.search).get('s');
@@ -66,7 +66,7 @@ fetch('canzoni.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   document.getElementById('sub').textContent=c.artista;
   document.getElementById('pdf').href=c.pdf;
   const v='?v='+encodeURIComponent(d.versione);
-  for(const n of [1,2]){const im=document.getElementById('i'+n);im.src='img/'+c.id+'-'+n+'.png'+v;im.alt='Testo e accordi di '+c.titolo+', parte '+n}
+  const sh=document.getElementById('sheet');for(let n=1;n<=(c.immagini||2);n++){const im=document.createElement('img');im.src='img/'+c.id+'-'+n+'.png'+v;im.alt='Testo e accordi di '+c.titolo+', parte '+n;sh.appendChild(im)}
   const p=document.getElementById('prev'),nx=document.getElementById('next');
   if(i>0) p.href='viewer.html?s='+encodeURIComponent(L[i-1].id); else p.hidden=true;
   if(i<L.length-1) nx.href='viewer.html?s='+encodeURIComponent(L[i+1].id); else nx.hidden=true;

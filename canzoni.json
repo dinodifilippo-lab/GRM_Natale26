@@ -1,40 +1,45 @@
 {
- "versione": "1.7",
+ "versione": "1.8",
  "canzoni": [
   {
    "titolo": "Sono un ragazzo fortunato",
    "artista": "Jovanotti",
    "tonalita": "LA",
    "pdf": "sono-un-ragazzo-fortunato.pdf",
-   "id": "sono-un-ragazzo-fortunato"
+   "id": "sono-un-ragazzo-fortunato",
+   "immagini": 2
   },
   {
    "titolo": "Sally",
    "artista": "Vasco Rossi",
    "tonalita": "RE",
    "pdf": "sally.pdf",
-   "id": "sally"
+   "id": "sally",
+   "immagini": 2
   },
   {
    "titolo": "Il gatto e la volpe",
    "artista": "Edoardo Bennato",
    "tonalita": "LA",
    "pdf": "il-gatto-e-la-volpe.pdf",
-   "id": "il-gatto-e-la-volpe"
+   "id": "il-gatto-e-la-volpe",
+   "immagini": 2
   },
   {
    "titolo": "We Are the Champions",
    "artista": "Queen",
    "tonalita": "DOm",
    "pdf": "we-are-the-champions.pdf",
-   "id": "we-are-the-champions"
+   "id": "we-are-the-champions",
+   "immagini": 2
   },
   {
    "titolo": "Sono solo canzonette",
    "artista": "Edoardo Bennato",
    "tonalita": "SOL",
    "pdf": "sono-solo-canzonette.pdf",
-   "id": "sono-solo-canzonette"
+   "id": "sono-solo-canzonette",
+   "immagini": 3
   },
   {
    "titolo": "Perdere l'amore",
@@ -55,7 +60,8 @@
    "artista": "883",
    "tonalita": "SOL",
    "pdf": "gli-anni.pdf",
-   "id": "gli-anni"
+   "id": "gli-anni",
+   "immagini": 2
   },
   {
    "titolo": "Testardo",
