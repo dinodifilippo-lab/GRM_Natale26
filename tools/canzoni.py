@@ -132,6 +132,12 @@ def build(sid):
     json.dump(data, open(f"{ROOT}/canzoni.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
     return target, ver, fs
 
+def unisci():   # PDF unico con tutte le canzoni, nell'ordine della scaletta
+    import subprocess
+    data = json.load(open(f"{ROOT}/canzoni.json", encoding="utf-8"))
+    subprocess.run(["pdfunite", *[f"{ROOT}/{c['pdf']}" for c in data["canzoni"]], f"{ROOT}/tutti-i-testi.pdf"], check=True)
+
 if __name__ == "__main__":
     for sid in sys.argv[1:]:
         print(sid, *build(sid))
+    unisci()
