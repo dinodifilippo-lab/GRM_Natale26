@@ -1,7 +1,7 @@
 titolo: Sono un ragazzo fortunato
 artista: Jovanotti
 tonalita: LA
-versione: 1
+versione: 1.1
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 LA               LA7+

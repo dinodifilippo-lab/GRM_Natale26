@@ -56,7 +56,7 @@ def build(sid):
         if is_chord_line(l): L.append(("C", tr_line(l, st, names) if st else l))
         elif l.strip()=="" : L.append(("B",""))
         else: L.append(("T", l))
-    ver = "v" + meta.get("versione","1") + ".0"
+    ver = "v" + meta.get("versione","1.0")
     pdf = f"{ROOT}/{song['pdf']}"
     W, H = landscape(A4)
     cv = canvas.Canvas(pdf, pagesize=(W,H)); cv.setTitle(f"{song['titolo']} - {song['artista']} {ver}")
@@ -66,9 +66,13 @@ def build(sid):
     tw = cv.stringWidth(song["titolo"],"Helvetica-Bold",15)
     cv.setFont("Helvetica",10); cv.drawString(m+tw+12, top, f"{song['artista']}  ·  tonalità {target}  ·  {ver}")
     mid = len(L)/2
-    br = [i for i,(t,_) in enumerate(L) if t=="B"] or [len(L)]
-    s = min(br, key=lambda i: abs(i-mid))
-    cols = [L[:s], L[s+1:]]
+    # taglio fra le colonne: prima di una riga di accordi (o su una riga vuota), mai fra accordi e testo
+    cand = [i for i in range(1,len(L)) if L[i][0] in ("C","B") and L[i-1][0] != "C"] or [len(L)]
+    s = min(cand, key=lambda i: (abs(i-mid), 0 if L[i][0]=="B" else 1))
+    a, b = L[:s], L[s:]
+    while a and a[-1][0]=="B": a.pop()
+    while b and b[0][0]=="B": b.pop(0)
+    cols = [a, b]
     y0 = top-20
     lead = min(14, (y0-bot)/max(len(x) for x in cols))
     maxlen = max(len(t) for _,t in L)
