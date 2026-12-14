@@ -1,7 +1,7 @@
 titolo: Maledetta primavera
 artista: Loretta Goggi
 tonalita: FA#
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 FA#        FA#4        FA#   FA#4

@@ -47,7 +47,8 @@
    "tonalita": "FA",
    "pdf": "maledetta-primavera.pdf",
    "id": "maledetta-primavera",
-   "immagini": 2
+   "immagini": 2,
+   "trasponi_a": "FA"
   },
   {
    "titolo": "Come mai",
@@ -71,7 +72,8 @@
    "tonalita": "RE",
    "pdf": "perdere-l-amore.pdf",
    "id": "perdere-l-amore",
-   "immagini": 2
+   "immagini": 2,
+   "trasponi_a": "RE"
   },
   {
    "titolo": "Balorda nostalgia",
@@ -79,7 +81,8 @@
    "tonalita": "DO",
    "pdf": "balorda-nostalgia.pdf",
    "id": "balorda-nostalgia",
-   "immagini": 2
+   "immagini": 2,
+   "trasponi_a": "DO"
   },
   {
    "titolo": "Hotel California",
@@ -103,7 +106,8 @@
    "tonalita": "RE",
    "pdf": "certe-notti.pdf",
    "id": "certe-notti",
-   "immagini": 3
+   "immagini": 3,
+   "trasponi_a": "RE"
   },
   {
    "titolo": "La Bamba",

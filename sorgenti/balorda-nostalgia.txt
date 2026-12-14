@@ -1,7 +1,7 @@
 titolo: Balorda nostalgia
 artista: Olly
 tonalita: REb
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 Intro:

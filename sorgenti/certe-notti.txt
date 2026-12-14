@@ -1,7 +1,7 @@
 titolo: Certe notti
 artista: Ligabue
 tonalita: MI
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
       MI                  LA
