@@ -71,8 +71,8 @@ def build(sid):
     mid = len(L)/2
     # taglio fra le colonne: prima di una riga di accordi (o su una riga vuota), mai fra accordi e testo
     cand = [i for i in range(1,len(L)) if L[i][0] in ("C","B") and L[i-1][0] != "C"] or [len(L)]
-    blanks = [i for i in cand if L[i][0]=="B" and abs(i-mid) <= 8]
-    s = min(blanks or cand, key=lambda i: abs(i-mid))
+    # colonne il più possibile bilanciate (carattere più grande); a parità, taglio su riga vuota
+    s = min(cand, key=lambda i: (max(i, len(L)-i) // 3, 0 if L[i][0]=="B" else 1, abs(i-mid)))
     a, b = L[:s], L[s:]
     while a and a[-1][0]=="B": a.pop()
     while b and b[0][0]=="B": b.pop(0)
