@@ -1,7 +1,7 @@
 titolo: Perdere l'amore
 artista: Massimo Ranieri
 tonalita: MI
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 Intro:
@@ -68,6 +68,7 @@ pensi che domani è un giorno nuovo
           MI                                SI
 ma ripeti non me l'aspettavo, non me l'aspettavo
 
+@sorgente RE
 LAb/SIb  MIb
 
                            DO7             FAm

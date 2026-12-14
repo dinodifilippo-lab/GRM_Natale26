@@ -54,6 +54,9 @@ def build(sid):
     L = []
     mode = names
     for l in lines:
+        if l.startswith("@sorgente "):   # da qui gli accordi scritti valgono per questa tonalità di base
+            st = (key_semi(target) - key_semi(l.split()[1])) % 12
+            continue
         t = l.split()
         if is_chord_line(l):   # parti in bemolle nell'originale restano in bemolle
             if any(RX.match(x).group(2)=="b" or (RX.match(x).group(5) or "")=="b" for x in t): mode = FLAT
