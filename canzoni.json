@@ -1,21 +1,14 @@
 {
- "versione": "1.12",
+ "versione": "1.13",
  "canzoni": [
   {
-   "titolo": "Sono un ragazzo fortunato",
-   "artista": "Jovanotti",
-   "tonalita": "LA",
-   "pdf": "sono-un-ragazzo-fortunato.pdf",
-   "id": "sono-un-ragazzo-fortunato",
-   "immagini": 2
-  },
-  {
-   "titolo": "Gli anni",
-   "artista": "883",
-   "tonalita": "SOL",
-   "pdf": "gli-anni.pdf",
-   "id": "gli-anni",
-   "immagini": 2
+   "titolo": "Certe notti",
+   "artista": "Ligabue",
+   "tonalita": "RE",
+   "pdf": "certe-notti.pdf",
+   "id": "certe-notti",
+   "immagini": 3,
+   "trasponi_a": "RE"
   },
   {
    "titolo": "Il gatto e la volpe",
@@ -23,6 +16,14 @@
    "tonalita": "LA",
    "pdf": "il-gatto-e-la-volpe.pdf",
    "id": "il-gatto-e-la-volpe",
+   "immagini": 2
+  },
+  {
+   "titolo": "Sono un ragazzo fortunato",
+   "artista": "Jovanotti",
+   "tonalita": "LA",
+   "pdf": "sono-un-ragazzo-fortunato.pdf",
+   "id": "sono-un-ragazzo-fortunato",
    "immagini": 2
   },
   {
@@ -76,15 +77,6 @@
    "trasponi_a": "RE"
   },
   {
-   "titolo": "Balorda nostalgia",
-   "artista": "Olly",
-   "tonalita": "DO",
-   "pdf": "balorda-nostalgia.pdf",
-   "id": "balorda-nostalgia",
-   "immagini": 2,
-   "trasponi_a": "DO"
-  },
-  {
    "titolo": "Hotel California",
    "artista": "Eagles",
    "tonalita": "SIm",
@@ -99,15 +91,6 @@
    "pdf": "notte-prima-degli-esami.pdf",
    "id": "notte-prima-degli-esami",
    "immagini": 3
-  },
-  {
-   "titolo": "Certe notti",
-   "artista": "Ligabue",
-   "tonalita": "RE",
-   "pdf": "certe-notti.pdf",
-   "id": "certe-notti",
-   "immagini": 3,
-   "trasponi_a": "RE"
   },
   {
    "titolo": "La Bamba",
@@ -173,6 +156,14 @@
    "tonalita": "SOL",
    "pdf": "50-special.pdf",
    "id": "50-special",
+   "immagini": 2
+  },
+  {
+   "titolo": "Gli anni",
+   "artista": "883",
+   "tonalita": "SOL",
+   "pdf": "gli-anni.pdf",
+   "id": "gli-anni",
    "immagini": 2
   }
  ]
