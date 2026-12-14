@@ -90,14 +90,6 @@
    "immagini": 2
   },
   {
-   "titolo": "Nord sud ovest est",
-   "artista": "883",
-   "tonalita": "SOL",
-   "pdf": "nord-sud-ovest-est.pdf",
-   "id": "nord-sud-ovest-est",
-   "immagini": 3
-  },
-  {
    "titolo": "Certe notti",
    "artista": "Ligabue",
    "tonalita": "RE",
@@ -145,25 +137,11 @@
    "id": "dieci-ragazze"
   },
   {
-   "titolo": "Vorrei la pelle nera",
-   "artista": "Nino Ferrer",
-   "tonalita": "LA",
-   "pdf": "vorrei-la-pelle-nera.pdf",
-   "id": "vorrei-la-pelle-nera"
-  },
-  {
    "titolo": "50 Special",
    "artista": "Lùnapop",
    "tonalita": "SOL",
    "pdf": "50-special.pdf",
    "id": "50-special"
-  },
-  {
-   "titolo": "Il cielo è sempre più blu",
-   "artista": "Rino Gaetano",
-   "tonalita": "RE",
-   "pdf": "il-cielo-e-sempre-piu-blu.pdf",
-   "id": "il-cielo-e-sempre-piu-blu"
   },
   {
    "titolo": "Una ragazza in due",
@@ -188,13 +166,6 @@
    "pdf": "hotel-california.pdf",
    "id": "hotel-california",
    "immagini": 3
-  },
-  {
-   "titolo": "Mi sei scoppiato dentro il cuore",
-   "artista": "Mina",
-   "tonalita": "LA",
-   "pdf": "mi-sei-scoppiato-dentro-il-cuore.pdf",
-   "id": "mi-sei-scoppiato-dentro-il-cuore"
   }
  ]
 }
