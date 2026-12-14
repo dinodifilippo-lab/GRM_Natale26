@@ -52,7 +52,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:22px}
   <div class="sheet"><img id="i1" alt=""><img id="i2" alt=""></div>
   <div class="nav"><a id="prev" href="#">◀ Precedente</a><a id="next" href="#">Successiva ▶</a></div>
   <div id="err" hidden></div>
-  <footer>Buone feste ✦ v1.6</footer>
+  <footer>Buone feste ✦ v1.7</footer>
 </main>
 <script>
 const id=new URLSearchParams(location.search).get('s');
@@ -63,7 +63,7 @@ fetch('canzoni.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   const c=L[i];
   document.title=c.titolo+' · GRM - Festa di Natale 2026';
   document.getElementById('t').textContent=(i+1)+'. '+c.titolo;
-  document.getElementById('sub').textContent=c.artista+(c.tonalita?' · '+c.tonalita:'');
+  document.getElementById('sub').textContent=c.artista;
   document.getElementById('pdf').href=c.pdf;
   const v='?v='+encodeURIComponent(d.versione);
   for(const n of [1,2]){const im=document.getElementById('i'+n);im.src='img/'+c.id+'-'+n+'.png'+v;im.alt='Testo e accordi di '+c.titolo+', parte '+n}
