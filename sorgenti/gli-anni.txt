@@ -1,7 +1,7 @@
 titolo: Gli anni
 artista: 883
 tonalita: SOL
-versione: 1.1
+versione: 1.2
 fonte: Accordi e Spartiti (trascrizione da screenshot)
 ---
 Intro:
@@ -37,16 +37,16 @@ Gli anni del "Tranquillo, siam qui no--------i"
            MIm  RE  DO  RE   SOL
 "siamo qui no----------------i"
 
-MIm      DO             SOL           RE
-  Stessa storia, stesso posto, stesso bar
-MIm       DO           SOL         RE         MIm
-  stan quasi chiudendo poi me ne andrò a casa mia
-     DO  RE          SOL
-solo lei,  davanti a me
-     DO             MIm       RE       DO
-cosa vuoi, il tempo passa per tutti lo sai
-          MIm       RE     DO    RE   SOL
-nessuno indietro lo riporterà neppure noi
+MIm      DO            SOL          RE
+  stessa storia stesso posto stesso bar
+MIm   DO           SOL       RE         MIm
+  una coppia che conosco c’avran la mia età
+     DO  RE      SOL
+come va,   salutano
+     DO RE        MIm       RE       DO
+cosi io,  vedo le fedi alle dita dei due
+          MIm     RE          DO         RE   SOL
+che porco giuda potrei essere io qualche anno fa
 
                RE           LAm
 Gli anni d'oro del grande Real
@@ -67,16 +67,16 @@ Gli anni del "Tranquillo, siam qui no--------i"
            MIm  RE  DO  RE   SOL
 "siamo qui no----------------i"
 
-MIm      DO            SOL          RE
-  stessa storia stesso posto stesso bar
-MIm   DO           SOL       RE         MIm
-  una coppia che conosco c’avran la mia età
-     DO  RE      SOL
-come va,   salutano
-     DO RE        MIm       RE       DO
-cosi io,  vedo le fedi alle dita dei due
-          MIm     RE          DO         RE   SOL
-che porco giuda potrei essere io qualche anno fa
+MIm      DO             SOL           RE
+  Stessa storia, stesso posto, stesso bar
+MIm       DO           SOL         RE         MIm
+  stan quasi chiudendo poi me ne andrò a casa mia
+     DO  RE          SOL
+solo lei,  davanti a me
+     DO             MIm       RE       DO
+cosa vuoi, il tempo passa per tutti lo sai
+          MIm       RE     DO    RE   SOL
+nessuno indietro lo riporterà neppure noi
 
                RE           LAm
 Gli anni d'oro del grande Real
